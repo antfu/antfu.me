@@ -42,6 +42,7 @@ function handleWheel(e: WheelEvent) {
         :src="photo.url"
         :src-depth="photo.depth"
         :disabled="photo.parallax === false"
+        loading="lazy"
         :alt="photo.text"
         :data-photo-index="idx"
         w-full aspect-square object-cover

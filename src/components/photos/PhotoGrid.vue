@@ -17,6 +17,7 @@ defineProps<{
         :src="photo.url"
         :src-depth="photo.depth"
         :disabled="photo.parallax === false"
+        loading="lazy"
         :alt="photo.text"
         :data-photo-index="idx"
         :style="photo.blurhash && view !== 'contain' ? blurhashToGradientCssObject(photo.blurhash) as any : ''"
