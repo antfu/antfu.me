@@ -2,6 +2,8 @@ export interface PhotoMate {
   text?: string
   lang?: string
   blurhash?: string
+  /** Set to `false` to opt out of the depth parallax effect and show a plain image */
+  parallax?: boolean
 }
 
 export interface Photo extends PhotoMate {

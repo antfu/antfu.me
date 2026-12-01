@@ -41,6 +41,7 @@ function handleWheel(e: WheelEvent) {
         v-bind="parallaxOptions"
         :src="photo.url"
         :src-depth="photo.depth"
+        :disabled="photo.parallax === false"
         :alt="photo.text"
         :data-photo-index="idx"
         w-full aspect-square object-cover

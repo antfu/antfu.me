@@ -95,6 +95,7 @@ onKeyStroke('Escape', (e) => {
         :key="imageModel.getAttribute('src')"
         :src="imageModel.getAttribute('src') || undefined"
         :src-depth="imageModel.getAttribute('src-depth') || undefined"
+        :disabled="imageModel.hasAttribute('disabled')"
         :alt="imageAlt"
         trigger="page-hover gyro"
         block max-w-screen max-h-screen w-full h-full object-contain
