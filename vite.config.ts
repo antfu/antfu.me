@@ -7,6 +7,7 @@ import { rendererRich, transformerTwoslash } from '@shikijs/twoslash'
 import Vue from '@vitejs/plugin-vue'
 import fs from 'fs-extra'
 import matter from 'gray-matter'
+import { depthMaps } from 'img-auto-parallax/vite'
 import anchor from 'markdown-it-anchor'
 import GitHubAlerts from 'markdown-it-github-alerts'
 import LinkAttributes from 'markdown-it-link-attributes'
@@ -36,6 +37,10 @@ export default defineConfig({
     ],
   },
   optimizeDeps: {
+    exclude: [
+      'img-auto-parallax',
+      'onnxruntime-web',
+    ],
     include: [
       'vue',
       'vue-router',
@@ -65,8 +70,19 @@ export default defineConfig({
       },
     }),
 
+    // Generate `photos/*.depth.png` (skipped when up to date), so photos need no depth model in the browser
+    depthMaps({
+      include: 'photos/*.{jpg,jpeg,png}',
+      cacheFile: resolve(__dirname, 'data/photos-depth-cache.json'),
+    }),
+
     Vue({
       include: [/\.vue$/, /\.md$/],
+      template: {
+        compilerOptions: {
+          isCustomElement: tag => tag === 'img-auto-parallax',
+        },
+      },
     }),
 
     Markdown({

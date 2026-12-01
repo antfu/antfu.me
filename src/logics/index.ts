@@ -1,8 +1,19 @@
+import type { ParallaxOptions } from 'img-auto-parallax/types'
 import dayjs from 'dayjs'
 
 export const isDark = useDark()
 export const englishOnly = useLocalStorage('antfu-english-only', false)
 export const galleryView = useLocalStorage<'cover' | 'contain'>('antfu-gallery-view', 'cover')
+
+/**
+ * Settings shared by every `<img-auto-parallax>` on the site (photo grid, slides and the zoomed-in view).
+ * @see https://img-auto-parallax.vercel.app
+ */
+export const parallaxOptions: ParallaxOptions = {
+  defocus: 0.3,
+  refocus: true,
+  smoothing: 400,
+}
 
 /**
  * Credit to [@hooray](https://github.com/hooray)

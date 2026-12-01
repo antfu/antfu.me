@@ -2,6 +2,7 @@ catalogMode: prefer
 minimumReleaseAgeExclude:
   - '@iconify/json@2.2.478'
   - unplugin-vue-markdown@32.0.0
+  - img-auto-parallax
 shellEmulator: true
 trustPolicy: no-downgrade
 
@@ -76,6 +77,7 @@ catalogs:
     d3-shape: ^3.2.0
     dayjs: ^1.11.23
     floating-vue: ^5.2.2
+    img-auto-parallax: ^0.1.2
     matter-attractors: ^0.1.6
     matter-js: ^0.20.0
     nprogress: ^0.2.0
@@ -99,7 +101,10 @@ catalogs:
     '@types/prompts': ^2.4.9
 
 allowBuilds:
+  '@vgpu/adapter-node': false
   esbuild: true
   exifreader: true
+  protobufjs: false
   sharp: true
   simple-git-hooks: true
+  webgpu: false

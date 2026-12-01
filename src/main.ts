@@ -33,6 +33,9 @@ export const createApp = ViteSSG(
     app.use(createPinia())
 
     if (isClient) {
+      // Custom element touches `HTMLElement`, so only register it in the browser (not during SSG)
+      import('img-auto-parallax/define')
+
       const html = document.querySelector('html')!
       setupRouterScroller(router, {
         selectors: {

@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import { parallaxOptions } from './logics'
+
 const route = useRoute()
 
-const imageModel = ref<HTMLImageElement>()
+const imageModel = ref<HTMLElement>()
 const imageAlt = ref<string>()
 
-function setImageModel(img: HTMLImageElement) {
+function setImageModel(img: HTMLElement) {
   imageModel.value = img
-  imageAlt.value = img.alt
+  imageAlt.value = img.getAttribute('alt') || undefined
   const figure = img.closest('figure')
   if (figure) {
     const caption = figure.querySelector('figcaption')
@@ -17,11 +19,15 @@ function setImageModel(img: HTMLImageElement) {
 
 useEventListener('click', async (e) => {
   const path = Array.from(e.composedPath())
-  const first = path[0] as HTMLImageElement
+  let first = path[0] as HTMLElement
   if (!(first instanceof HTMLElement))
     return
   if (first.tagName !== 'IMG')
     return
+  // <img-auto-parallax> renders its <img> inside a shadow root, use the host as the source
+  const root = first.getRootNode()
+  if (root instanceof ShadowRoot && root.host instanceof HTMLElement)
+    first = root.host
   if (first.classList.contains('no-preview'))
     return
   if (path.some(el => el instanceof HTMLElement && ['A', 'BUTTON'].includes(el.tagName)))
@@ -45,7 +51,7 @@ onKeyStroke('ArrowRight', (e) => {
 
   const index = Number.parseInt(imageModel.value.dataset.photoIndex)
   const nextIndex = index + 1
-  const nextImg = document.querySelector(`img[data-photo-index="${nextIndex}"]`) as HTMLImageElement | null
+  const nextImg = document.querySelector(`[data-photo-index="${nextIndex}"]`) as HTMLElement | null
   if (nextImg) {
     setImageModel(nextImg)
     e.preventDefault()
@@ -58,7 +64,7 @@ onKeyStroke('ArrowLeft', (e) => {
 
   const index = Number.parseInt(imageModel.value.dataset.photoIndex)
   const prevIndex = index - 1
-  const prevImg = document.querySelector(`img[data-photo-index="${prevIndex}"]`) as HTMLImageElement | null
+  const prevImg = document.querySelector(`[data-photo-index="${prevIndex}"]`) as HTMLElement | null
   if (prevImg) {
     setImageModel(prevImg)
     e.preventDefault()
@@ -82,7 +88,18 @@ onKeyStroke('Escape', (e) => {
   <Transition name="fade">
     <div v-if="imageModel" fixed top-0 left-0 right-0 bottom-0 z-500 backdrop-blur-7 @click="imageModel = undefined">
       <div absolute top-0 left-0 right-0 bottom-0 bg-white:75 dark:bg-black:50 z--1 />
-      <img :src="imageModel.src" :alt="imageModel.alt" :class="imageModel.className" max-w-screen max-h-screen w-full h-full object-contain>
+      <!-- Photos keep their depth effect when zoomed in -->
+      <img-auto-parallax
+        v-if="imageModel.tagName === 'IMG-AUTO-PARALLAX'"
+        v-bind="parallaxOptions"
+        :key="imageModel.getAttribute('src')"
+        :src="imageModel.getAttribute('src') || undefined"
+        :src-depth="imageModel.getAttribute('src-depth') || undefined"
+        :alt="imageAlt"
+        trigger="page-hover gyro"
+        block max-w-screen max-h-screen w-full h-full object-contain
+      />
+      <img v-else :src="imageModel.getAttribute('src') || undefined" :alt="imageAlt" :class="imageModel.className" max-w-screen max-h-screen w-full h-full object-contain>
       <div v-if="imageAlt" text-white bg-white:75 dark:bg-black:50 absolute right-5 bottom-5 px2 py1 flex justify-center items-center>
         {{ imageAlt }}
       </div>
