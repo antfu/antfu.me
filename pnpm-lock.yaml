@@ -118,6 +118,9 @@ catalogs:
     fs-extra:
       specifier: ^11.4.0
       version: 11.4.0
+    img-auto-parallax-build:
+      specifier: ^0.2.1
+      version: 0.2.1
     lint-staged:
       specifier: ^17.3.0
       version: 17.3.0
@@ -180,8 +183,8 @@ catalogs:
       specifier: ^5.2.2
       version: 5.2.2
     img-auto-parallax:
-      specifier: ^0.1.2
-      version: 0.1.2
+      specifier: ^0.2.1
+      version: 0.2.1
     matter-attractors:
       specifier: ^0.1.6
       version: 0.1.6
@@ -277,7 +280,7 @@ importers:
         version: 5.2.2(vue@3.5.41(typescript@6.0.3))
       img-auto-parallax:
         specifier: catalog:frontend
-        version: 0.1.2(vite@8.2.2(@types/node@26.3.0)(esbuild@0.28.0)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.12)(yaml@2.9.0))
+        version: 0.2.1
       matter-attractors:
         specifier: catalog:frontend
         version: 0.1.6
@@ -408,6 +411,9 @@ importers:
       gray-matter:
         specifier: catalog:build
         version: 4.0.3
+      img-auto-parallax-build:
+        specifier: catalog:dev
+        version: 0.2.1(vite@8.2.2(@types/node@26.3.0)(esbuild@0.28.0)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.12)(yaml@2.9.0))
       lint-staged:
         specifier: catalog:dev
         version: 17.3.0
@@ -2886,8 +2892,8 @@ packages:
     resolution: {integrity: sha512-Hs59xBNfUIunMFgWAbGX5cq6893IbWg4KnrjbYwX3tx0ztorVgTDA6B2sxf8ejHJ4wz8BqGUMYlnzNBer5NvGg==}
     engines: {node: '>= 4'}
 
-  img-auto-parallax@0.1.2:
-    resolution: {integrity: sha512-YWl2IUERTzLMKVYKrVluK1uCcOyCabHD9qCNESW67rmSMvfPUZu8AZElPLIfyGX5PO4IiYoKiAanEPTHQ6IOEg==}
+  img-auto-parallax-build@0.2.1:
+    resolution: {integrity: sha512-jf2fyhxGTnCDahEcuWYtE1cYwYLFxMQq4+9ytLgEM17cvHAyIkJgsuXp/KmCp/t27QPyePy6sqe+6Py9/qhj9Q==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -2895,6 +2901,10 @@ packages:
     peerDependenciesMeta:
       vite:
         optional: true
+
+  img-auto-parallax@0.2.1:
+    resolution: {integrity: sha512-sKJ04wZNzE5RmApCU+gFU3KXe+DUrmyEexPJWV3+VmP+L4idZFCa3EGy41A1OJrfswv/TfcTWfPZATfLajJGSg==}
+    engines: {node: '>=22'}
 
   import-meta-resolve@4.2.0:
     resolution: {integrity: sha512-Iqv2fzaTQN28s/FwZAoFq0ZSs/7hMAHJVX+w8PZl3cY19Pxk6jFFalxQoIfW2826i/fDLXv8IiEZRIT0lDuWcg==}
@@ -6743,14 +6753,22 @@ snapshots:
 
   ignore@7.0.5: {}
 
-  img-auto-parallax@0.1.2(vite@8.2.2(@types/node@26.3.0)(esbuild@0.28.0)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.12)(yaml@2.9.0)):
+  img-auto-parallax-build@0.2.1(vite@8.2.2(@types/node@26.3.0)(esbuild@0.28.0)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.12)(yaml@2.9.0)):
     dependencies:
+      img-auto-parallax: 0.2.1
       jpeg-js: 0.4.4
       onnxruntime-web: 1.31.1
       pngjs: 7.0.0
-      vgpu: 0.6.0
     optionalDependencies:
       vite: 8.2.2(@types/node@26.3.0)(esbuild@0.28.0)(jiti@2.6.1)(terser@5.31.3)(tsx@4.23.12)(yaml@2.9.0)
+    transitivePeerDependencies:
+      - supports-color
+      - three
+
+  img-auto-parallax@0.2.1:
+    dependencies:
+      onnxruntime-web: 1.31.1
+      vgpu: 0.6.0
     transitivePeerDependencies:
       - supports-color
       - three

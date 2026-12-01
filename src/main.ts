@@ -34,7 +34,11 @@ export const createApp = ViteSSG(
 
     if (isClient) {
       // Custom element touches `HTMLElement`, so only register it in the browser (not during SSG)
-      import('img-auto-parallax/define')
+      import('img-auto-parallax').then(({ configure, defineImgAutoParallax }) => {
+        // Keep the downloaded depth model across page loads, configure it before any element starts loading
+        configure({ cacheModel: 'cache-api' })
+        defineImgAutoParallax()
+      })
 
       const html = document.querySelector('html')!
       setupRouterScroller(router, {

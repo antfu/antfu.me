@@ -68,6 +68,7 @@
     "feed": "catalog:dev",
     "fs-extra": "catalog:dev",
     "gray-matter": "catalog:build",
+    "img-auto-parallax-build": "catalog:dev",
     "lint-staged": "catalog:dev",
     "markdown-exit": "catalog:build",
     "markdown-it": "catalog:build",
