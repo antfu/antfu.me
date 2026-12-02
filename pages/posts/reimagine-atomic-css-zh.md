@@ -278,7 +278,10 @@ UnoCSS 的主要目标是直观性和可定制性。它可以让你在数十秒�
 
 ```ts
 rules: [
-  ['m-1', { margin: '0.25rem' }]
+  [
+    'm-1',
+    { margin: '0.25rem' }
+  ]
 ]
 ```
 
@@ -296,8 +299,14 @@ rules: [
 
 ```ts
 rules: [
-  [/^m-(\d+)$/, ([, d]) => ({ margin: `${d / 4}rem` })],
-  [/^p-(\d+)$/, match => ({ padding: `${match[1] / 4}rem` })],
+  [
+    /^m-(\d+)$/,
+    ([, d]) => ({ margin: `${d / 4}rem` })
+  ],
+  [
+    /^p-(\d+)$/,
+    match => ({ padding: `${match[1] / 4}rem` })
+  ],
 ]
 ```
 
@@ -334,12 +343,16 @@ rules: [
 variants: [
   // 支持所有规则的 `hover:`
   {
-    match: s => s.startsWith('hover:') ? s.slice(6) : null,
+    match: s => s.startsWith('hover:')
+      ? s.slice(6)
+      : null,
     selector: s => `${s}:hover`,
   },
   // 支持 `!` 前缀，使规则优先级更高
   {
-    match: s => s.startsWith('!') ? s.slice(1) : null,
+    match: s => s.startsWith('!')
+      ? s.slice(1)
+      : null,
     rewrite: (entries) => {
       // 在所有 CSS 值中添加 ` !important`
       entries.forEach(e => e[1] += ' !important')
@@ -544,7 +557,9 @@ export default {
         return null
       },
       resolveId(id) {
-        return id === VIRTUAL_CSS_ID ? id : null
+        return id === VIRTUAL_CSS_ID
+          ? id
+          : null
       },
       async load(id) {
         // 生成的 css 会作为一个虚拟模块供后续使用

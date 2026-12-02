@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Photo } from '../../../photos/data'
-import { parallaxOptions } from '../../logics'
+import { parallaxAttrs } from '../../logics'
 
 defineProps<{
   photos: Photo[]
@@ -38,7 +38,7 @@ function handleWheel(e: WheelEvent) {
   >
     <div v-for="photo, idx in photos" :key="idx" :lang="photo.lang">
       <img-auto-parallax
-        v-bind="parallaxOptions"
+        v-bind="parallaxAttrs"
         :src="photo.url"
         :src-depth="photo.depth"
         :disabled="photo.parallax === false"

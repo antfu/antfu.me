@@ -4,7 +4,9 @@ import { useShikiStore } from '~/store/shiki'
 import { code1, code2 } from './ShikiMagicMoveDemoCode'
 
 const index = ref(1)
-const code = computed(() => index.value === 1 ? code1 : code2)
+const code = computed(() => index.value === 1
+  ? code1
+  : code2)
 
 let timer: ReturnType<typeof setInterval> | null = null
 
@@ -19,7 +21,9 @@ const shiki = useShikiStore()
 
 onMounted(() => {
   timer = setInterval(() => {
-    index.value = index.value === 1 ? 2 : 1
+    index.value = index.value === 1
+      ? 2
+      : 1
   }, 3000)
 })
 </script>

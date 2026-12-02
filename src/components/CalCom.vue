@@ -42,7 +42,14 @@ if (typeof window !== 'undefined') {
   window.Cal('init', { origin: 'https://app.cal.com' })
 
   onMounted(() => {
-    window.Cal('ui', { theme: isDark.value ? 'dark' : 'light', styles: { branding: { brandColor: '#000000' } }, hideEventTypeDetails: false, layout: 'month_view' })
+    window.Cal('ui', {
+      theme: isDark.value ? 'dark' : 'light',
+      styles: {
+        branding: { brandColor: '#000000' },
+      },
+      hideEventTypeDetails: false,
+      layout: 'month_view',
+    })
   })
 }
 </script>

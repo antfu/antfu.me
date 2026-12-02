@@ -10,7 +10,11 @@ async function run() {
 
   const redirects: [string, string, number][] = []
 
-  redirects.push(['/stars-rank', getStarsRankingUrl(), 302])
+  redirects.push([
+    '/stars-rank',
+    getStarsRankingUrl(),
+    302,
+  ])
 
   for (let i = 1; i <= pages; i++) {
     const { data: repos } = await gh.repos.listForUser({
@@ -21,8 +25,16 @@ async function run() {
     })
 
     for (const repo of repos) {
-      if (['test', 'static', 'repro', 'issue', 'resume', 'antfu'].some(i => repo.name.includes(i)))
+      if ([
+        'test',
+        'static',
+        'repro',
+        'issue',
+        'resume',
+        'antfu',
+      ].some(i => repo.name.includes(i))) {
         continue
+      }
       if (!repo.private && !repo.fork && !repo.archived)
         redirects.push([`/${repo.name}`, repo.html_url, 302])
     }

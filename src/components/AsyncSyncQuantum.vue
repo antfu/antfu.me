@@ -29,7 +29,9 @@ const focusTarget = ref<'red' | 'blue' | null>(null)
 function pointerIn() {
   if (focusTarget.value)
     return
-  focusTarget.value = Math.random() < 0.5 ? 'red' : 'blue'
+  focusTarget.value = Math.random() < 0.5
+    ? 'red'
+    : 'blue'
 }
 function pointerOut() {
   focusTarget.value = null

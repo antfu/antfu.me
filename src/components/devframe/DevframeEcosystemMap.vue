@@ -204,7 +204,12 @@ const nodes: EcosystemNode[] = [
           { x: 70, y: 320 },
         ],
       },
-      { source: 'hub', emphasis: true, label: 'initHub()', labelOffset: 0 },
+      {
+        source: 'hub',
+        emphasis: true,
+        label: 'initHub()',
+        labelOffset: 0,
+      },
     ],
     label: 'Standard Handler',
     note: 'Request → Response · Middleware',
@@ -348,7 +353,10 @@ const nodes: EcosystemNode[] = [
   },
   {
     id: 'nuxt-devtools',
-    linksFrom: [{ source: 'vite-devtools', emphasis: true }, 'vue-devtools'],
+    linksFrom: [
+      { source: 'vite-devtools', emphasis: true },
+      'vue-devtools',
+    ],
     label: 'Nuxt DevTools',
     icon: 'i-logos-nuxt-icon',
     href: 'https://devtools.nuxt.com/guide/getting-started',
@@ -365,9 +373,13 @@ const edges: EcosystemEdge[] = nodes.flatMap((node) => {
   if (!node.linksFrom)
     return []
 
-  const links = Array.isArray(node.linksFrom) ? node.linksFrom : [node.linksFrom]
+  const links = Array.isArray(node.linksFrom)
+    ? node.linksFrom
+    : [node.linksFrom]
   return links.map(link => ({
-    ...(typeof link === 'string' ? { source: link as NodeId } : link),
+    ...(typeof link === 'string'
+      ? { source: link as NodeId }
+      : link),
     target: node.id,
   }))
 })
@@ -449,8 +461,12 @@ function clipEdge(points: Point[], source: LayoutNode, target: LayoutNode): Poin
 function pointOnNodeBoundary(center: Point, toward: Point, node: LayoutNode): Point {
   const dx = toward.x - center.x
   const dy = toward.y - center.y
-  const scaleX = dx === 0 ? Number.POSITIVE_INFINITY : node.width / 2 / Math.abs(dx)
-  const scaleY = dy === 0 ? Number.POSITIVE_INFINITY : node.height / 2 / Math.abs(dy)
+  const scaleX = dx === 0
+    ? Number.POSITIVE_INFINITY
+    : node.width / 2 / Math.abs(dx)
+  const scaleY = dy === 0
+    ? Number.POSITIVE_INFINITY
+    : node.height / 2 / Math.abs(dy)
   const scale = Math.min(scaleX, scaleY)
 
   return {
@@ -478,9 +494,15 @@ function pointAlongPolyline(points: Point[], ratio: number, offset = 0): Point {
       continue
     }
 
-    const progress = segment.length === 0 ? 0 : distance / segment.length
-    const normalX = segment.length === 0 ? 0 : -segment.dy / segment.length
-    const normalY = segment.length === 0 ? 0 : segment.dx / segment.length
+    const progress = segment.length === 0
+      ? 0
+      : distance / segment.length
+    const normalX = segment.length === 0
+      ? 0
+      : -segment.dy / segment.length
+    const normalY = segment.length === 0
+      ? 0
+      : segment.dx / segment.length
     return {
       x: segment.previous.x + segment.dx * progress + normalX * offset,
       y: segment.previous.y + segment.dy * progress + normalY * offset,

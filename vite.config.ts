@@ -26,14 +26,14 @@ import Exclude from 'vite-plugin-optimize-exclude'
 import SVG from 'vite-svg-loader'
 import { VueRouterAutoImports } from 'vue-router/unplugin'
 import VueRouter from 'vue-router/vite'
-import { slugify } from './scripts/slugify'
+import { slugify } from './scripts/slugify.ts'
 
 const promises: Promise<any>[] = []
 
 export default defineConfig({
   resolve: {
     alias: [
-      { find: '~/', replacement: `${resolve(__dirname, 'src')}/` },
+      { find: '~/', replacement: `${resolve(import.meta.dirname, 'src')}/` },
     ],
   },
   optimizeDeps: {
@@ -55,6 +55,7 @@ export default defineConfig({
     VueRouter({
       extensions: ['.vue', '.md'],
       routesFolder: 'pages',
+      caseSensitive: false,
       // logs: true,
       extendRoute(route) {
         const path = route.components.get('default')
@@ -73,7 +74,7 @@ export default defineConfig({
     // Generate `photos/*.depth.png` (skipped when up to date), so photos need no depth model in the browser
     depthMaps({
       include: 'photos/*.{jpg,jpeg,png}',
-      cacheFile: resolve(__dirname, 'data/photos-depth-cache.json'),
+      cacheFile: resolve(import.meta.dirname, 'data/photos-depth-cache.json'),
     }),
 
     Vue({
@@ -280,7 +281,7 @@ async function generateOg(title: string, output: string) {
     line2: lines[1],
     line3: lines[2],
   }
-  const svg = ogSVg.replace(/\{\{([^}]+)\}\}/g, (_, name) => data[name] || '')
+  const svg = ogSVg.replace(/\{\{([^}]+)\}\}/g, (_, name) => escapeXml(data[name] || ''))
 
   console.log(`Generating ${output}`)
   try {
@@ -292,4 +293,13 @@ async function generateOg(title: string, output: string) {
   catch (e) {
     console.error('Failed to generate og image', e)
   }
+}
+
+function escapeXml(str: string) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
 }

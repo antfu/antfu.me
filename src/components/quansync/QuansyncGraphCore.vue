@@ -114,8 +114,14 @@ const links = computed(() => {
 function linksPath(link: QuansyncGraphLink) {
   if (props.linkAnchor === 'center') {
     return linkVertical<any, QuansyncGraphLink, [number, number]>()
-      .source(d => [centerX(d.source), d.source.y])
-      .target(d => [centerX(d.target), d.target.y])(link)!
+      .source(d => [
+        centerX(d.source),
+        d.source.y,
+      ])
+      .target(d => [
+        centerX(d.target),
+        d.target.y,
+      ])(link)!
   }
   return linkVertical<any, QuansyncGraphLink, [number, number]>()
     .source(d => [d.source.x + 3, d.source.y])

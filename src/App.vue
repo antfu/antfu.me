@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { parallaxOptions } from './logics'
+import { parallaxAttrs } from './logics'
 
 const route = useRoute()
 
@@ -91,13 +91,14 @@ onKeyStroke('Escape', (e) => {
       <!-- Photos keep their depth effect when zoomed in -->
       <img-auto-parallax
         v-if="imageModel.tagName === 'IMG-AUTO-PARALLAX'"
-        v-bind="parallaxOptions"
+        v-bind="parallaxAttrs"
         :key="imageModel.getAttribute('src')"
         :src="imageModel.getAttribute('src') || undefined"
         :src-depth="imageModel.getAttribute('src-depth') || undefined"
         :disabled="imageModel.hasAttribute('disabled')"
         :alt="imageAlt"
-        trigger="page-hover gyro"
+        trigger="hover gyro"
+        trigger-hover-target="document"
         block max-w-screen max-h-screen w-full h-full object-contain
       />
       <img v-else :src="imageModel.getAttribute('src') || undefined" :alt="imageAlt" :class="imageModel.className" max-w-screen max-h-screen w-full h-full object-contain>

@@ -11,7 +11,9 @@ const tokens2 = shallowRef<KeyedTokensInfo>()
 
 const hoverKey = ref<string | null>(null)
 const hoverAll = ref(false)
-const hoverType = computed(() => hoverKey.value ? getKeyType(hoverKey.value) : 'none')
+const hoverType = computed(() => hoverKey.value
+  ? getKeyType(hoverKey.value)
+  : 'none')
 
 function getKeyType(key: string) {
   const a = tokens1.value?.tokens.find(t => t.key === key)

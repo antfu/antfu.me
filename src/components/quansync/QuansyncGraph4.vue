@@ -9,8 +9,12 @@ const purple = computed(() => hover.value == null
     ? 'blue'
     : 'red')
 
-const red = computed(() => hover.value === 'sync' ? 'none' : 'red')
-const blue = computed(() => hover.value === 'async' ? 'none' : 'blue')
+const red = computed(() => hover.value === 'sync'
+  ? 'none'
+  : 'red')
+const blue = computed(() => hover.value === 'async'
+  ? 'none'
+  : 'blue')
 
 const nodes = computed<QuansyncGraphNode[]>(() => [
   {
@@ -34,13 +38,57 @@ const nodes = computed<QuansyncGraphNode[]>(() => [
     blur: () => hover.value = null,
   },
 
-  { id: 'q1', name: '*readNearestPkg()', color: purple.value, x: 230, y: 40, to: ['q2'] },
-  { id: 'q2', name: '*findUp()', color: purple.value, x: 270, y: 100, to: ['q3'] },
-  { id: 'q3', name: '*locatePath()', color: purple.value, x: 250, y: 160, to: ['q4'] },
-  { id: 'q4', name: '*stat()', color: purple.value, x: 280, y: 220, to: ['a5', 's5'] },
+  {
+    id: 'q1',
+    name: '*readNearestPkg()',
+    color: purple.value,
+    x: 230,
+    y: 40,
+    to: ['q2'],
+  },
+  {
+    id: 'q2',
+    name: '*findUp()',
+    color: purple.value,
+    x: 270,
+    y: 100,
+    to: ['q3'],
+  },
+  {
+    id: 'q3',
+    name: '*locatePath()',
+    color: purple.value,
+    x: 250,
+    y: 160,
+    to: ['q4'],
+  },
+  {
+    id: 'q4',
+    name: '*stat()',
+    color: purple.value,
+    x: 280,
+    y: 220,
+    to: ['a5', 's5'],
+  },
 
-  { id: 'a5', name: 'fs.stat()', color: red.value, x: 360, y: 320, hover: () => hover.value = 'async', blur: () => hover.value = null },
-  { id: 's5', name: 'fs.statSync()', color: blue.value, x: 160, y: 320, hover: () => hover.value = 'sync', blur: () => hover.value = null },
+  {
+    id: 'a5',
+    name: 'fs.stat()',
+    color: red.value,
+    x: 360,
+    y: 320,
+    hover: () => hover.value = 'async',
+    blur: () => hover.value = null,
+  },
+  {
+    id: 's5',
+    name: 'fs.statSync()',
+    color: blue.value,
+    x: 160,
+    y: 320,
+    hover: () => hover.value = 'sync',
+    blur: () => hover.value = null,
+  },
 ])
 
 const arrows = computed<QuansyncGraphArrow[]>(() => [

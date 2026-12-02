@@ -10,10 +10,21 @@ export const galleryView = useLocalStorage<'cover' | 'contain'>('antfu-gallery-v
  * @see https://img-auto-parallax.vercel.app
  */
 export const parallaxOptions: ParallaxOptions = {
-  defocus: 0.3,
-  refocus: true,
+  focusBlur: 0.3,
+  focusBlurOn: 'hover',
   smoothing: 400,
 }
+
+/**
+ * Kebab-case attribute map for `v-bind` on `<img-auto-parallax>` so options apply
+ * during SSR and before the custom element is asynchronously defined on the client.
+ */
+export const parallaxAttrs = Object.fromEntries(
+  Object.entries(parallaxOptions).map(([k, v]) => [
+    k.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`),
+    v,
+  ]),
+)
 
 /**
  * Credit to [@hooray](https://github.com/hooray)

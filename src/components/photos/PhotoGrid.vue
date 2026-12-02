@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Photo } from '../../../photos/data'
 import { blurhashToGradientCssObject } from '@unpic/placeholder'
-import { parallaxOptions } from '../../logics'
+import { parallaxAttrs } from '../../logics'
 
 defineProps<{
   photos: Photo[]
@@ -13,7 +13,7 @@ defineProps<{
   <div class="photos grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" max-w-500 mx-auto>
     <div v-for="photo, idx in photos" :key="idx">
       <img-auto-parallax
-        v-bind="parallaxOptions"
+        v-bind="parallaxAttrs"
         :src="photo.url"
         :src-depth="photo.depth"
         :disabled="photo.parallax === false"

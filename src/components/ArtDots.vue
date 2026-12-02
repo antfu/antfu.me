@@ -65,7 +65,9 @@ async function setup() {
   await nextTick()
   app.renderer.resize(window.innerWidth, window.innerHeight)
 
-  const particleContainer = new ParticleContainer({ dynamicProperties: { position: true, alpha: true } })
+  const particleContainer = new ParticleContainer({
+    dynamicProperties: { position: true, alpha: true },
+  })
   app.stage.addChild(particleContainer)
 
   const dotTexture = createDotTexture(app)

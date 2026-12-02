@@ -1,10 +1,11 @@
+import type { Sharp } from 'sharp'
 import fs from 'node:fs/promises'
 import c from 'ansis'
 import sharp from 'sharp'
 
 const maxSize = 1440
 
-export async function compressSharp(image: sharp.Sharp, inBuffer: Buffer, inFile: string, outFile: string) {
+export async function compressSharp(image: Sharp, inBuffer: Buffer, inFile: string, outFile: string) {
   const { format, width, height } = await image.metadata()
   if (!format)
     throw new Error(`Could not determine format of ${inFile}`)
@@ -20,7 +21,9 @@ export async function compressSharp(image: sharp.Sharp, inBuffer: Buffer, inFile
     image = image.resize(maxSize)
 
   image = image[format]({
-    quality: format === 'png' ? 100 : 80,
+    quality: format === 'png'
+      ? 100
+      : 80,
     compressionLevel: 9,
   })
 

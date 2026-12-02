@@ -274,7 +274,10 @@ Atomic CSS might come huge in terms of the amount. It's important to have the ru
 
 ```ts
 rules: [
-  ['m-1', { margin: '0.25rem' }]
+  [
+    'm-1',
+    { margin: '0.25rem' }
+  ]
 ]
 ```
 
@@ -292,8 +295,14 @@ To make it dynamic, change the matcher to a RegExp and the body to a function:
 
 ```ts
 rules: [
-  [/^m-(\d+)$/, ([, d]) => ({ margin: `${d / 4}rem` })],
-  [/^p-(\d+)$/, match => ({ padding: `${match[1] / 4}rem` })],
+  [
+    /^m-(\d+)$/,
+    ([, d]) => ({ margin: `${d / 4}rem` })
+  ],
+  [
+    /^p-(\d+)$/,
+    match => ({ padding: `${match[1] / 4}rem` })
+  ],
 ]
 ```
 
@@ -330,12 +339,16 @@ That's it. You only need to add more utilities using the same pattern, and now y
 variants: [
   // support `hover:` for all rules
   {
-    match: s => s.startsWith('hover:') ? s.slice(6) : null,
+    match: s => s.startsWith('hover:')
+      ? s.slice(6)
+      : null,
     selector: s => `${s}:hover`,
   },
   // support `!` prefix to make the rule important
   {
-    match: s => s.startsWith('!') ? s.slice(1) : null,
+    match: s => s.startsWith('!')
+      ? s.slice(1)
+      : null,
     rewrite: (entries) => {
       // append ` !important` to all css values
       entries.forEach(e => e[1] += ' !important')
@@ -544,7 +557,9 @@ export default {
         return null
       },
       resolveId(id) {
-        return id === VIRTUAL_CSS_ID ? id : null
+        return id === VIRTUAL_CSS_ID
+          ? id
+          : null
       },
       async load(id) {
         // generated css is provide as a virtual module

@@ -13,7 +13,9 @@ const photos = computed(() => {
 })
 
 function toggleView() {
-  galleryView.value = galleryView.value === 'cover' ? 'contain' : 'cover'
+  galleryView.value = galleryView.value === 'cover'
+    ? 'contain'
+    : 'cover'
 }
 </script>
 
