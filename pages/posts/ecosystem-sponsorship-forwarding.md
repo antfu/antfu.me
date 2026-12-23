@@ -22,11 +22,11 @@ If you'd like to help, you can join the Open Collective fund:
 
 ## 2026
 
-Here are the the contributors / projects we have distributed sponsorships to in 2026:
+Here are the contributors / projects we have distributed sponsorships to in 2026:
 
 - [**jscpd**](https://github.com/kucherenko/jscpd): <SponsorshipBadge :amount="150" />. jscpd detects copy-pasted code across hundreds of source formats through its TypeScript and Rust engines.
 - {@serkodev|SerKo} <SponsorshipBadge :amount="300" />. SerKo created [markdown-exit](https://github.com/serkodev/markdown-exit), a TypeScript rewrite of markdown-it with modern architecture and async hook supports. It now powers Slidev and a lot of other tools in the ecosystem.
-- {@gameroman|Roman} <SponsorshipBadge :amount="300" />. Roman contributed a large number of package replacements to [e18e](https://e18e.dev) and continued a lot to [npmx.dev](https://npmx.dev).
+- {@gameroman|Roman} <SponsorshipBadge :amount="300" />. Roman contributed a large number of package replacements to [e18e](https://e18e.dev) and contributed a lot to [npmx.dev](https://npmx.dev).
 - {@yuyinws|Leo Liang} <SponsorshipBadge :amount="500" />. Leo created [oxc-inspector](https://github.com/yuyinws/oxc-inspector), then generously donated it to become part of Vite DevTools and continued helping maintain it. This gives Vite users a better way to understand what happens inside the Oxc toolchain and help the migration easier.
 - {@kermanx|Kerman} <SponsorshipBadge :amount="250" />. Kerman has done a wonderful job maintaining [Slidev](https://sli.dev) and bringing many thoughtful features to it. Kerman also created [reactive-vscode](https://github.com/kermanx/reactive-vscode), which gives extension authors a composable, reactive foundation and now powers many of our own VS Code extensions.
 - {@yannbf|Yann Braga} <SponsorshipBadge :amount="250" />. Yann has contributed greatly to [Storybook](https://github.com/storybookjs/storybook) and brought that experience into our collaboration on [Vite DevTools](https://github.com/vitejs/devtools). It was a pleasure to work together and learn from the care he brings to developer-facing tools.
@@ -38,7 +38,7 @@ Here are the the contributors / projects we have distributed sponsorships to in 
 
 ## 2025
 
-Here are the the contributors / projects we have distributed sponsorships to in 2025:
+Here are the contributors / projects we have distributed sponsorships to in 2025:
 
 - {@zyyv|Chris} <SponsorshipBadge :amount="250" />. Chris leads [UnoCSS](https://unocss.dev) and does the steady work of keeping it healthy and moving forward. He also implemented the [Wind4 preset](https://unocss.dev/presets/wind4) for Tailwind 4 compatibility and created [Onu UI](https://github.com/onu-ui/onu-ui). I am very grateful for the care he continues to put into the UnoCSS ecosystem, and I encourage you to check out Onu UI too.
 - {@bluwy|Bjorn Lu} <SponsorshipBadge :amount="250" />. Bjorn has contributed enormously as a core member of [Vite](https://github.com/vitejs/vite), helping keep a tool used by millions reliable and pleasant to work with. He also created [publint](https://github.com/publint/publint), which has become our go-to way of checking package quality in the e18e community. Thank you, Bjorn, for raising the standard of both Vite and the package ecosystem around it.
@@ -64,7 +64,7 @@ Here are the the contributors / projects we have distributed sponsorships to in 
 
 ## 2024
 
-Here are the the contributors / projects we have distributed sponsorships to in 2024:
+Here are the contributors / projects we have distributed sponsorships to in 2024:
 
 - {@slevithan|Steven Levithan} <SponsorshipBadge :amount="250" />. Steven is undoubtedly one of the foremost experts on regular expressions. His [Regex+](https://github.com/slevithan/regex) package brings powerful syntax to JavaScript, while [Oniguruma-To-ES](https://github.com/slevithan/oniguruma-to-es) helped Shiki's JavaScript engine support far more grammars with much more robust interoperability. I am incredibly thankful that work of this depth is shared with the whole ecosystem.
 - [**Mock Service Worker**](https://github.com/mswjs/msw): <SponsorshipBadge :amount="100" />. MSW is a wonderful library for mocking network requests in tests. By working at the network layer instead of replacing individual `fetch` calls, it lets us write realistic mocks that survive changes in frameworks and tools. I am grateful for how much complexity it removes from testing.
