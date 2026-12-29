@@ -163,7 +163,7 @@ Yes, I might say it's hard for one approach to cover all the cases.
 
 Unless - you could **blend two approaches into one**! Remember we just talked about the background image approach serving the icons as images? Isn't that just what we want for colored icons? - We don't need to change the colors after all!
 
-So the solution is actually pretty simple, we just need to find a way to distinguish the monochrome and colored icons smartly. Luckily, since we had access the the SVG content, we could have:
+So the solution is actually pretty simple, we just need to find a way to distinguish the monochrome and colored icons smartly. Luckily, since we had access to the SVG content, we could have:
 
 ```ts
 // if an SVG icon have the `currentColor` value,

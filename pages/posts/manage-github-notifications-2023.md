@@ -63,7 +63,7 @@ I found this is a huge time saver, as I can now focus on one repository at a tim
 
 ## 3. What to Focus
 
-Then the last point to to know what to focus, and set priority. I will try to filter out the noises, dismiss the unrelated notifications, so I can keep the notifications inbox as my temporary todo list.
+Then the last point to know what to focus, and set priority. I will try to filter out the noises, dismiss the unrelated notifications, so I can keep the notifications inbox as my temporary todo list.
 
 In practice, I will first dismiss issues and PRs that are closed or merged, when I didn't participant in. In the other words, I trust the decision made by my team. A closed issue usually means the conversion is over, or we would encourage people to create new issues if it's still relevant. This along already saved me a lot of time.
 

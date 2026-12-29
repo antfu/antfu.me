@@ -60,7 +60,7 @@ And in the HTML usage, we have:
 <p style="--stagger: 2" data-animate>Block 2</p>
 ```
 
-It defines a keyframe animation `enter` that slides the element up by 10px and fades, creating the gentle "floating" effect. The key point is the `animation-delay` property - assigning a different delay to each element/block, making them have the effect of enter one by one. Then, some CSS variables are used to make the the delay sequence easier to control.
+It defines a keyframe animation `enter` that slides the element up by 10px and fades, creating the gentle "floating" effect. The key point is the `animation-delay` property - assigning a different delay to each element/block, making them have the effect of enter one by one. Then, some CSS variables are used to make the delay sequence easier to control.
 
 ## Applying to Contents
 
